@@ -56,7 +56,6 @@ class COCOPoseDataset(Dataset):
                     "keypoints": np.array(ann["keypoints"], dtype=np.float32).reshape(-1, 3),
                 })
 
-        self.samples = self.samples[:32]
         self.normalize = T.Compose([
             T.ToTensor(),
             T.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
